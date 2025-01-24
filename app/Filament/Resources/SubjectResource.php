@@ -20,6 +20,10 @@ class SubjectResource extends Resource
 {
     protected static ?string $model = Subject::class;
 
+    // protected static ?string $navigationGroup = 'School Management';
+
+    protected static ?int $navigationSort = 1; // Sort within the group
+
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
     public static function form(Form $form): Form

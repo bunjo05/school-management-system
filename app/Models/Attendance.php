@@ -11,9 +11,11 @@ class Attendance extends Model
     use HasFactory;
 
     protected $fillable = [
-        'scores',
+        // 'scores',
         'student_id',
-        'subject_id',
+        'section_id',
+        'classes_id',
+        // 'subject_id',
         'status',
         'date'
     ];
@@ -21,8 +23,6 @@ class Attendance extends Model
     {
         return $this->belongsTo(Student::class);
     }
-
-
     public function subject()
     {
         return $this->hasMany(Subject::class);

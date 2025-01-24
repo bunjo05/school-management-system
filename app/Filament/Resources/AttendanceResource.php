@@ -25,6 +25,10 @@ class AttendanceResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
+        // protected static ?string $navigationGroup = 'School Management';
+
+    protected static ?int $navigationSort = 7; // Sort within the group
+
     public static function form(Form $form): Form
     {
         return $form
@@ -33,14 +37,15 @@ class AttendanceResource extends Resource
                     ->label('Date')
                     ->default(fn (?Attendance $record) => $record ? $record->date : now()->toDateString())
                     ->withoutTime()
-                    ->minDate(today())
+                    // ->minDate(today())
                     ->displayFormat('Y-m-d'),
 
                     // Section Select
                     Select::make('section_id')
                     ->label('Section')
                     ->options(\App\Models\Section::all()->pluck('name', 'id')->toArray())
-                    ->live()
+                    // ->live()
+                    ->reactive()
                     ->required(),
 
                 // Class Select
@@ -54,7 +59,8 @@ class AttendanceResource extends Resource
                               })->pluck('name', 'id')
                             : [];
                     })
-                    ->live()
+                    // ->live()
+                    ->reactive()
                     ->required()
                     ->disabled(fn (callable $get) => !$get('section_id')),
 
@@ -86,6 +92,7 @@ class AttendanceResource extends Resource
                         return [];
                     })
                     ->required()
+                    ->reactive()
                     ->disabled(fn (callable $get) => !$get('classes_id')),
 
 

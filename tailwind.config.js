@@ -17,5 +17,9 @@ export default {
         },
     },
 
-    plugins: [forms],
+    plugins: [forms,
+        require('@shrutibalasa/tailwind-grid-auto-fit',
+            'tailwind-scrollbar'
+        ),
+    ],
 };

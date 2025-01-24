@@ -36,4 +36,9 @@ class Student extends Model
     {
         return $this->hasMany(Attendance::class);
     }
+
+    public function users()
+    {
+        return $this->belongsToMany(User::class, 'user_student');
+    }
 }

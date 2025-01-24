@@ -16,7 +16,7 @@ class Classes extends Model
     }
     public function subjects()
     {
-        return $this->belongsToMany(Subject::class, 'classes_subject');
+        return $this->belongsToMany(Subject::class, 'classes_subject', 'classes_id', 'subject_id');
     }
     public function students()
     {
