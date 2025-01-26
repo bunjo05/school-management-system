@@ -17,4 +17,25 @@ class AssignFee extends Model
         'classes_id',
         'fee_id',
     ];
+        // In AssignFee model
+        public function fee_category()
+        {
+            return $this->belongsTo(FeeCategory::class);
+        }
+
+        public function fee_subcategory()
+        {
+            return $this->belongsTo(FeeSubcategory::class);
+        }
+
+        public function student()
+        {
+            return $this->belongsTo(Student::class);
+        }
+
+        public function fee()
+        {
+            return $this->belongsTo(Fee::class);
+        }
+
 }

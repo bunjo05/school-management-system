@@ -2,17 +2,18 @@
 
 namespace App\Filament\Resources;
 
+use App\Models\Fee;
 use Filament\Forms;
 use Filament\Tables;
 use App\Models\Student;
+use Filament\Forms\Form;
 use App\Models\AssignFee;
+use Filament\Tables\Table;
 use App\Models\FeeCategory;
 use App\Models\FeeSubcategory;
-use App\Models\Fee;
-use Filament\Forms\Form;
-use Filament\Tables\Table;
-use Filament\Forms\Components\Select;
 use Filament\Resources\Resource;
+use Filament\Forms\Components\Select;
+use Filament\Tables\Columns\TextColumn;
 use App\Filament\Resources\AssignFeeResource\Pages;
 
 class AssignFeeResource extends Resource
@@ -72,14 +73,15 @@ class AssignFeeResource extends Resource
 
                 // Fee Category Select
                 Select::make('fee_category_id')
-                    ->label('Fee Category')
-                    ->options(FeeCategory::all()->pluck('name', 'id'))
-                    ->reactive()
-                    ->required()
-                    ->afterStateUpdated(function (callable $set, $state) {
-                        $set('fee_subcategory_id', null);
-                        $set('fee_id', null);
-                    }),
+                ->label('Fee Category')
+                ->options(FeeCategory::all()->pluck('name', 'id'))
+                ->required() // This ensures it's always filled
+                ->reactive()
+                ->afterStateUpdated(function (callable $set, $state) {
+                    $set('fee_subcategory_id', null);
+                    $set('fee_id', null);
+                }),
+
 
                 // Fee Subcategory Select
                 Select::make('fee_subcategory_id')
@@ -136,7 +138,12 @@ class AssignFeeResource extends Resource
     {
         return $table
             ->columns([
-                //
+                TextColumn::make('student.fName')->label('Student First Name'),
+                TextColumn::make('student.lName')->label('Student Last Name'),
+                TextColumn::make('fee_category.name')->label('Fee Category'),
+                TextColumn::make('fee_subcategory.name')->label('Fee Subcategory'),
+                TextColumn::make('fee.amount')->label('Fee Amount'),
+
             ])
             ->filters([
                 //
