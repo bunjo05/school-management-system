@@ -41,4 +41,13 @@ class Student extends Model
     {
         return $this->belongsToMany(User::class, 'user_student');
     }
+
+    public function marks()
+    {
+        return $this->hasMany(Mark::class);
+    }
+    public function fees()
+    {
+        return $this->belongsToMany(Fee::class, 'student_fee_assignments');
+    }
 }

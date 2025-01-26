@@ -42,13 +42,25 @@ class UserResource extends Resource
                     ->required()
                     ->label('Email'),
 
+
+                    // TextInput::make('password')
+                    // ->label('Password')
+                    // ->password()
+                    // ->minLength(8)
+                    // ->dehydrateStateUsing(function ($state) {
+                    //     // If password is provided, hash it, otherwise return null (don't update password)
+                    //     return $state ? bcrypt($state) : null;
+                    // })
+                    // ->nullable() // Make the field optional
+                    // ->helperText('Leave blank to keep the current password.'),
+
                     TextInput::make('password')
-                    ->label('Password')
-                    ->password()
-                    ->minLength(8)
-                    ->dehydrateStateUsing(fn ($state) => $state ? bcrypt($state) : null) // Hash only if provided
-                    ->nullable() // Make the field optional
-                    ->helperText('Leave blank to keep the current password.'),
+                        ->label('Password')
+                        ->password()
+                        ->minLength(8)
+                        ->dehydrateStateUsing(fn ($state) => $state ? bcrypt($state) : null) // Hash only if provided
+                        ->nullable() // Make the field optional
+                        ->helperText('Leave blank to keep the current password.'),
 
                 TextInput::make('password_confirmation')
                     ->label('Confirm Password')

@@ -12,7 +12,12 @@ class DashboardController extends Controller
         // $students = auth()->user()->students()->with('classes')->get();
         // $students = auth()->user()->Student::with('classes')->get();
 
-        $students = auth()->user()->students()->with('classes.sections', 'classes.subjects')->get();
+        $students = auth()->user()->students()
+        ->with(['classes.sections', 'classes.subjects', 'marks'])
+        ->get();
+
+
+        // $students = auth()->user()->students()->with('classes.sections', 'classes.subjects')->get();
 
         return view('dashboard', compact('students'));
     }

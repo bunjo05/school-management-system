@@ -22,4 +22,9 @@ class Classes extends Model
     {
         return $this->belongsToMany(Student::class, 'classes_student');
     }
+
+    public function feeCategories()
+    {
+        return $this->belongsToMany(FeeCategory::class);
+    }
 }
