@@ -138,11 +138,25 @@ class AssignFeeResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('student.fName')->label('Student First Name'),
-                TextColumn::make('student.lName')->label('Student Last Name'),
+                TextColumn::make('student.fName')
+                ->label("Student's Name")
+                ->getStateUsing(function ($record) {
+                    // Concatenate first name and last name
+                    return $record->student->fName . ' ' . $record->student->lName;
+                }),
+                TextColumn::make('student.classes.name')
+                ->label("Student's Class")
+                ->getStateUsing(function ($record) {
+                    // Retrieve the class name from the pivot table
+                    return $record->student->classes->pluck('name')->first();  // Assuming one class per student
+                }),
                 TextColumn::make('fee_category.name')->label('Fee Category'),
                 TextColumn::make('fee_subcategory.name')->label('Fee Subcategory'),
-                TextColumn::make('fee.amount')->label('Fee Amount'),
+                TextColumn::make('fee.amount')
+                ->getStateUsing(function ($record) {
+                    return number_format($record->fee->amount); // Format the amount for display
+                })
+                ->label('Fee Amount'),
 
             ])
             ->filters([

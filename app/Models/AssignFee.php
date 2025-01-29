@@ -17,6 +17,23 @@ class AssignFee extends Model
         'classes_id',
         'fee_id',
     ];
+
+
+public function getRemainingAmountAttribute()
+{
+    $totalFeesQuery = AssignFee::where('student_id', $this->student_id)
+        ->join('fees', 'assign_fees.fee_id', '=', 'fees.id');
+
+    // Debug
+    if (!$totalFeesQuery->exists()) {
+        return 0; // Or some default value
+    }
+
+    $totalFees = $totalFeesQuery->sum('fees.amount');
+
+    return $totalFees - ($this->total_received ?? 0);
+}
+
         // In AssignFee model
         public function fee_category()
         {
@@ -37,5 +54,4 @@ class AssignFee extends Model
         {
             return $this->belongsTo(Fee::class);
         }
-
 }

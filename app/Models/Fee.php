@@ -25,6 +25,11 @@ class Fee extends Model
         return $this->belongsTo(FeeSubcategory::class);
     }
 
+    public function assign_fees()
+    {
+        return $this->hasMany(AssignFee::class);
+    }
+
     public function students()
     {
         return $this->belongsToMany(Student::class, 'student_fee_assignments');

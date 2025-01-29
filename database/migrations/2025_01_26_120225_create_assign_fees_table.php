@@ -13,12 +13,12 @@ return new class extends Migration
     {
         Schema::create('assign_fees', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('fee_category_id')->nullable()->constrained()->onDelete('cascade');
-            $table->foreignId('fee_subcategory_id')->nullable()->constrained()->onDelete('cascade');
-            $table->foreignId('student_id')->nullable()->constrained()->onDelete('cascade');
-            $table->foreignId('section_id')->nullable()->constrained()->onDelete('cascade');
-            $table->foreignId('classes_id')->nullable()->constrained()->onDelete('cascade');
-            $table->foreignId('fee_id')->nullable()->constrained()->onDelete('cascade');
+            $table->foreignId('fee_category_id')->constrained()->onDelete('cascade');
+            $table->foreignId('fee_subcategory_id')->constrained()->onDelete('cascade');
+            $table->foreignId('student_id')->constrained()->onDelete('cascade');
+            $table->foreignId('section_id')->constrained()->onDelete('cascade');
+            $table->foreignId('classes_id')->constrained()->onDelete('cascade');
+            $table->foreignId('fee_id')->constrained()->onDelete('cascade');
             $table->timestamps();
         });
     }

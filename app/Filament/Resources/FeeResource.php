@@ -17,6 +17,7 @@ use Filament\Forms\Components\CheckboxList;
 use App\Filament\Resources\FeeResource\Pages;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use App\Filament\Resources\FeeResource\RelationManagers;
+use Filament\Tables\Columns\TextColumn;
 
 class FeeResource extends Resource
 {
@@ -61,10 +62,6 @@ class FeeResource extends Resource
 
                 TextInput::make('amount')
                     ->label('Amount (UGX)'),
-                // CheckboxList::make('students') // Assign fees to students
-                //     ->relationship('students', 'fName')
-                //     ->label('Assign to Students')
-                //     ->columns(3),
             ]);
     }
 
@@ -72,7 +69,12 @@ class FeeResource extends Resource
     {
         return $table
             ->columns([
-                //
+                TextColumn::make('fee_category.name'),
+                TextColumn::make('fee_subcategory.name'),
+                TextColumn::make('amount')
+                ->getStateUsing(function ($record) {
+                    return number_format($record->amount); // Format the amount for display
+                }),
             ])
             ->filters([
                 //

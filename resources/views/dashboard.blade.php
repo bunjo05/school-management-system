@@ -13,11 +13,15 @@
 
                     <!-- Student Cards -->
                     <div class="grid lg:grid-cols-2 gap-6">
+
+
+
                         @foreach ($students as $student)
                             <div x-data="{ open: false, activeTab: 'test', performanceOpen: false, attendanceOpen: false }" class="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-all">
                                 <h2 class="text-2xl font-semibold text-indigo-600 mb-4">
                                     {{ $student->fName }} {{ $student->lName }}
                                 </h2>
+
                                 <h3 class="text-lg font-semibold text-gray-800">Class</h3>
                                 @foreach ($student->classes as $class)
                                     <p>{{ $class->name }}</p>
