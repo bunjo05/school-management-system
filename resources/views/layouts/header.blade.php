@@ -35,14 +35,14 @@
             justify-content: space-between;
             align-items: center;
             border-bottom: 2px solid #3949AB;
-            padding-bottom: 20px;
-            margin-bottom: 20px;
+            padding-bottom: 10px;
+            margin-bottom: 5px;
         }
 
         /* School logo */
         .logo img {
-            width: 100px;
-            height: auto;
+            width: 150px;
+            height: 150px;
             border-radius: 8px;
         }
 
@@ -51,7 +51,7 @@
             font-size: 1rem;
             color: #555;
             text-align: right;
-            line-height: 1.5;
+            line-height: 1.2;
         }
 
         .school-info span {
@@ -60,7 +60,7 @@
 
         /* Receipt content */
         .receipt-content {
-            margin-top: 30px;
+            margin-top: 10px;
             font-size: 1rem;
             color: #333;
         }
@@ -88,7 +88,7 @@
             .receipt-wrapper {
                 border: none;
                 max-width: 100%;
-                padding: 15px;
+                padding: 10px;
                 font-size: 0.9rem;
                 box-shadow: none;
             }
@@ -109,7 +109,7 @@
                 text-align: center;
                 font-size: 1.1rem;
                 line-height: 1.4;
-                margin-top: 10px;
+                margin-top: 5px;
             }
 
             .receipt-footer {
@@ -125,7 +125,7 @@
         <div class="header">
             <!-- School logo -->
             <div class="logo">
-                <img src="/path-to-your-logo.png" alt="School Logo">
+                <img src="{{ asset('storage/badge.png') }}" alt="School Logo">
             </div>
             <!-- School name and contact info -->
             <div>
