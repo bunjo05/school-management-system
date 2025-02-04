@@ -3,7 +3,7 @@
         <h3 class="text-lg font-semibold text-gray-800 mb-2">Circulars</h3>
 
         @if($circulars->isEmpty())
-            <p class="text-gray-700">No circulars available for your class.</p>
+            <p class="text-gray-700">No circulars available for your Student.</p>
         @else
             @foreach($circulars as $circular)
                 <div class="mb-2">

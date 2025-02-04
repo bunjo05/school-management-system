@@ -27,35 +27,39 @@ class CircularResource extends Resource
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
     public static function form(Form $form): Form
-    {
-        return $form
-            ->schema([
-                MultiSelect::make('classes')
-                    ->relationship('classes', 'name')
-                    ->label('Classes')
-                    ->options(Classes::all()->pluck('name', 'id'))
-                    ->multiple()
-                    ->required(),
-                TextInput::make('title')
-                    ->label('Title')
-                    ->required(),
-                RichEditor::make('description')
-                    ->label('Cicular Information')
-                    ->required()
-                    ->columnSpan('full')
-                    ->toolbarButtons([
-                        'bold',
-                        'bulletList',
-                        'h2',
-                        'h3',
-                        'italic',
-                        'orderedList',
-                        'redo',
-                        'underline',
-                        'undo',
-                    ]),
-            ]);
-    }
+{
+    return $form
+        ->schema([
+            MultiSelect::make('classes')
+                ->relationship('classes', 'name')
+                ->label('Classes')
+                ->options(
+                    Classes::whereDoesntHave('circulars') // Filter out classes that have circulars
+                        ->pluck('name', 'id')
+                )
+                ->multiple()
+                ->required(),
+            TextInput::make('title')
+                ->label('Title')
+                ->required(),
+            RichEditor::make('description')
+                ->label('Circular Information')
+                ->required()
+                ->columnSpan('full')
+                ->toolbarButtons([
+                    'bold',
+                    'bulletList',
+                    'h2',
+                    'h3',
+                    'italic',
+                    'orderedList',
+                    'redo',
+                    'underline',
+                    'undo',
+                ]),
+        ]);
+}
+
 
     public static function table(Table $table): Table
     {
