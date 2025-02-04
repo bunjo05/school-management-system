@@ -17,4 +17,9 @@ class Section extends Model
     {
         return $this->belongsToMany(Classes::class, 'classes_section');
     }
+
+    // public function circulars()
+    // {
+    //     return $this->hasMany(Circular::class);
+    // }
 }

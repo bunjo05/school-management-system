@@ -1,6 +1,6 @@
 @extends('layouts.header')
 
-@section('title', '{{ $student->fName }}')
+@section('title', $student->fName . ' ' . $student->lName . ' - Fees Receipt - ' . config('app.name'))
 
 @section('content')
 <livewire:student-collect-fees :studentId="$student->id" />

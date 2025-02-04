@@ -27,4 +27,9 @@ class Classes extends Model
     {
         return $this->belongsToMany(FeeCategory::class);
     }
+
+    public function circulars()
+    {
+        return $this->belongsToMany(Circular::class, 'circular_classes');
+    }
 }

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CircularController;
 use Filament\Pages\Auth\Register;
 use App\Livewire\StudentCollectFees;
 use Illuminate\Support\Facades\Route;
@@ -11,6 +12,10 @@ use App\Http\Controllers\PerformanceController;
 Route::get('/', function () {
     return view('welcome');
 });
+
+Route::get('/circulars/{student}', [CircularController::class, 'index'])->name('circular.index');
+
+// Route::get('/circular', [CircularController::class, 'index'])->name('circular');
 
 Route::get('/fees/{student}', [FeesController::class, 'index'])->name('page');
 
