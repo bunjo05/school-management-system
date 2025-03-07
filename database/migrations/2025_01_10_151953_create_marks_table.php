@@ -24,7 +24,7 @@ return new class extends Migration
             $table->string('subType')->nullable();
             $table->string('typeOfTest')->nullable();
             $table->string('division')->nullable();
-            // $table->string('grades')->nullable();
+            $table->string('comment')->nullable();
             $table->timestamps();
         });
     }

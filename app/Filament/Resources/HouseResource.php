@@ -2,28 +2,36 @@
 
 namespace App\Filament\Resources;
 
-use App\Filament\Resources\HouseResource\Pages;
-use App\Filament\Resources\HouseResource\RelationManagers;
-use App\Models\House;
 use Filament\Forms;
-use Filament\Forms\Components\TextInput;
-use Filament\Forms\Form;
-use Filament\Resources\Resource;
 use Filament\Tables;
-use Filament\Tables\Columns\TextColumn;
+use App\Models\House;
+use Filament\Forms\Form;
 use Filament\Tables\Table;
+use Filament\Resources\Resource;
+use Illuminate\Support\Facades\Auth;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Forms\Components\TextInput;
 use Illuminate\Database\Eloquent\Builder;
+use App\Filament\Resources\HouseResource\Pages;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use App\Filament\Resources\HouseResource\RelationManagers;
 
 class HouseResource extends Resource
 {
     protected static ?string $model = House::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
-        // protected static ?string $navigationGroup = 'School Management';
+
+    protected static ?string $navigationGroup = 'Student';
 
         protected static ?int $navigationSort = 4; // Sort within the group
 
+        public static function canAccess(): bool
+        {
+            $admin = Auth::user();
+
+            return $admin && in_array($admin->role_id, [1, 2, 3]);
+        }
     public static function form(Form $form): Form
     {
         return $form

@@ -9,6 +9,7 @@ use App\Models\Section;
 use Filament\Forms\Form;
 use Filament\Tables\Table;
 use Filament\Resources\Resource;
+use Illuminate\Support\Facades\Auth;
 use Filament\Forms\Components\Select;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Forms\Components\TextInput;
@@ -25,10 +26,16 @@ class SectionResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
-        // protected static ?string $navigationGroup = 'School Management';
+    protected static ?string $navigationGroup = 'Student';
 
         protected static ?int $navigationSort = 3; // Sort within the group
 
+        public static function canAccess(): bool
+        {
+            $admin = Auth::user();
+
+            return $admin && in_array($admin->role_id, [1, 2, 3]);
+        }
     public static function form(Form $form): Form
     {
         return $form
@@ -39,7 +46,7 @@ class SectionResource extends Resource
                 MultiSelect::make('classes')
                     ->relationship('classes', 'name')
                     ->label('Select Classes')
-                    ->options(Classes::all()->pluck('name', 'id')),
+                    ->options(Classes::whereDoesntHave('sections')->pluck('name', 'id')),
 
 
             ]);

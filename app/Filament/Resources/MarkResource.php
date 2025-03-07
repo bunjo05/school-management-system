@@ -11,6 +11,7 @@ use App\Models\Student;
 use Filament\Forms\Form;
 use Filament\Tables\Table;
 use Filament\Resources\Resource;
+use Illuminate\Support\Facades\Auth;
 use Filament\Forms\Components\Select;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Forms\Components\TextInput;
@@ -25,10 +26,16 @@ class MarkResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
-        // protected static ?string $navigationGroup = 'School Management';
+    protected static ?string $navigationGroup = 'Student';
 
         protected static ?int $navigationSort = 6; // Sort within the group
 
+        public static function canAccess(): bool
+        {
+            $admin = Auth::user();
+
+            return $admin && in_array($admin->role_id, [1, 2, 3, 4]);
+        }
     public static function form(Form $form): Form
     {
         return $form
@@ -98,7 +105,6 @@ class MarkResource extends Resource
 
                 Select::make('types')
                     ->options([
-                        // '' => 'Select Type',
                         'Exams' => 'Exams',
                         'Test' => 'Test'
                     ])
@@ -177,8 +183,14 @@ class MarkResource extends Resource
                             'F9' => 'F9'
                         ])
                         ->reactive()
-                        ->disabled(fn (callable $get) => !$get('scores')) // Disable if scores is empty,
+                        ->disabled(fn (callable $get) => !$get('scores')), // Disable if scores is empty,
 
+                    TextInput::make('comment')
+                        ->label('Comment')
+                        ->required()
+                        ->placeholder('Enter a comment')
+                        ->reactive()
+                        ->extraAttributes(['class' => 'appearance-none']),
 
             ]);
     }

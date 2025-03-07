@@ -7,13 +7,14 @@ use App\Models\Role;
 use Filament\Tables;
 use Filament\Forms\Form;
 use Filament\Tables\Table;
+use Filament\Facades\Filament;
 use Filament\Resources\Resource;
+use Filament\Tables\Columns\TextColumn;
 use Filament\Forms\Components\TextInput;
 use Illuminate\Database\Eloquent\Builder;
 use App\Filament\Resources\RoleResource\Pages;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use App\Filament\Resources\RoleResource\RelationManagers;
-use Filament\Tables\Columns\TextColumn;
 
 class RoleResource extends Resource
 {
@@ -25,6 +26,13 @@ class RoleResource extends Resource
 
     protected static ?int $navigationSort = 2; // Sort within the group
 
+    public static function canAccess(): bool
+    {
+        $admin = Filament::auth()->user();
+
+        // Ensure the user has a role and check if they have role ID 1
+        return $admin && $admin->role_id === 1;
+    }
     public static function form(Form $form): Form
     {
         return $form

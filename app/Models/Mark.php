@@ -19,7 +19,8 @@ class Mark extends Model
         'subject_id',
         'types',
         'subType',
-        'division'
+        'division',
+        'comment'
     ];
     public function subject()
     {

@@ -15,7 +15,8 @@ class Student extends Model
         'dob',
         'gender',
         'scholar',
-        'house_id'
+        'house_id',
+        'image'
     ];
     public function house()
     {

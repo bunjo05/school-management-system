@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('dob');
             $table->string('gender');
             $table->enum('scholar', ['Day Scholar', 'Boarding'])->default('Day Scholar');
+            $table->string('image');
             $table->foreignId('house_id')->constrained()->onDelete('cascade');
             $table->timestamps();
         });

@@ -10,6 +10,7 @@ use Filament\Forms\Form;
 use Filament\Tables\Table;
 use Filament\Resources\Resource;
 use Illuminate\Support\Facades\Auth;
+use Filament\Tables\Columns\TagsColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Forms\Components\TextInput;
 use Illuminate\Database\Eloquent\Builder;
@@ -28,6 +29,13 @@ class UserResource extends Resource
 
         protected static ?int $navigationSort = 1; // Sort within the group
 
+        public static function canAccess(): bool
+        {
+            $admin = Auth::user();
+
+            return $admin && in_array($admin->role_id, [1, 2]);
+
+        }
     public static function form(Form $form): Form
     {
         return $form
@@ -41,18 +49,6 @@ class UserResource extends Resource
                     ->email()
                     ->required()
                     ->label('Email'),
-
-
-                    // TextInput::make('password')
-                    // ->label('Password')
-                    // ->password()
-                    // ->minLength(8)
-                    // ->dehydrateStateUsing(function ($state) {
-                    //     // If password is provided, hash it, otherwise return null (don't update password)
-                    //     return $state ? bcrypt($state) : null;
-                    // })
-                    // ->nullable() // Make the field optional
-                    // ->helperText('Leave blank to keep the current password.'),
 
                     TextInput::make('password')
                         ->label('Password')
@@ -70,10 +66,22 @@ class UserResource extends Resource
 
                 MultiSelect::make('students')
                     ->label('Assign Students')
-                    ->options(Student::all()->pluck('fName', 'id')) // Display all students
-                    ->placeholder('Select students')
-                    // ->searchable(false) // Disable the search input
-                    ->relationship('students', 'fName'), // Keep this if the pivot table exists
+                    ->relationship('students', 'id') // Keep the relationship reference
+                    ->getSearchResultsUsing(fn (string $search) =>
+                        Student::whereDoesntHave('users')
+                            ->where(function ($query) use ($search) {
+                                $query->where('students.fName', 'like', "%{$search}%")
+                                      ->orWhere('students.lName', 'like', "%{$search}%");
+                            })
+                            ->limit(50)
+                            ->get()
+                            ->mapWithKeys(fn ($student) => [$student->id => "{$student->fName} {$student->lName}"]) // Fetch both names
+                    )
+                    ->getOptionLabelFromRecordUsing(fn (Student $student) => "{$student->fName} {$student->lName}")
+                    ->placeholder('Select students'),
+
+
+
             ]);
     }
 
@@ -85,6 +93,11 @@ class UserResource extends Resource
                         ->label('Name'),
                     TextColumn::make('email')
                         ->label('Email'),
+                    TagsColumn::make('students')
+                        ->label('Assigned Students')
+                        ->getStateUsing(fn (User $user) =>
+                            $user->students->map(fn ($student) => "{$student->fName} {$student->lName}")->toArray()
+                        ),
             ])
             ->filters([
                 //

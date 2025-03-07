@@ -9,13 +9,14 @@ use Filament\Tables\Table;
 use App\Models\FeeCategory;
 use App\Models\FeeSubCategory;
 use Filament\Resources\Resource;
+use Illuminate\Support\Facades\Auth;
 use Filament\Forms\Components\Select;
+use Filament\Tables\Columns\TextColumn;
 use Filament\Forms\Components\TextInput;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use App\Filament\Resources\FeeSubCategoryResource\Pages;
 use App\Filament\Resources\FeeSubCategoryResource\RelationManagers;
-use Filament\Tables\Columns\TextColumn;
 
 class FeeSubCategoryResource extends Resource
 {
@@ -27,6 +28,13 @@ class FeeSubCategoryResource extends Resource
 
     protected static ?int $navigationSort = 2; // Sort within the group
 
+    public static function canAccess(): bool
+    {
+        $admin = Auth::user();
+
+        return $admin && in_array($admin->role_id, [1, 2]);
+
+    }
     public static function form(Form $form): Form
     {
         return $form

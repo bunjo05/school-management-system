@@ -19,7 +19,7 @@ class Admin extends Authenticatable implements FilamentUser
         'email',
         'password',
         'status',
-        'role'
+        'role_id'
     ];
 
     protected $hidden = [
@@ -35,5 +35,10 @@ class Admin extends Authenticatable implements FilamentUser
     public function canAccessPanel(Panel $panel): bool
     {
         return true;
+    }
+
+    public function role()
+    {
+        return $this->belongsTo(Role::class);
     }
 }

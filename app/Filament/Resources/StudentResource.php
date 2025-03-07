@@ -10,10 +10,13 @@ use App\Models\Student;
 use Filament\Forms\Form;
 use Filament\Tables\Table;
 use Filament\Resources\Resource;
+use Illuminate\Support\Facades\Auth;
 use Filament\Forms\Components\Select;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Forms\Components\TextInput;
+use Filament\Tables\Columns\ImageColumn;
 use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\FileUpload;
 use Illuminate\Database\Eloquent\Builder;
 use App\Filament\Resources\StudentResource\Pages;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
@@ -25,10 +28,17 @@ class StudentResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
-        // protected static ?string $navigationGroup = 'School Management';
+    protected static ?string $navigationGroup = 'Student';
 
         protected static ?int $navigationSort = 5; // Sort within the group
 
+        public static function canAccess(): bool
+        {
+            $admin = Auth::user();
+
+            return $admin && in_array($admin->role_id, [1, 2]);
+
+        }
     public static function form(Form $form): Form
     {
         return $form
@@ -41,7 +51,7 @@ class StudentResource extends Resource
                     ->label('Date of Birth'),
                 Select::make('gender')
                     ->options([
-                        '' => 'Select Gender',
+                        // '' => 'Select Gender',
                         'Female' => 'Female',
                         'Male' => 'Male'
                     ]),
@@ -53,6 +63,10 @@ class StudentResource extends Resource
                     ->relationship('classes', 'name')
                     ->label('Select Class')
                     ->options(Classes::all()->pluck('name', 'id')),
+
+                FileUpload::make('image')
+                    ->directory('Students')
+                    ->image(),
             ]);
     }
 
@@ -60,6 +74,9 @@ class StudentResource extends Resource
     {
         return $table
             ->columns([
+                ImageColumn::make('image')
+                    ->label('Image')
+                    ->circular(),
                 TextColumn::make('fName')
                     ->label('First Name'),
                 TextColumn::make('lName')
